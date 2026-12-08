@@ -1,1 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayaaz Junaidi — VFX</title>
+<meta name="claude:search" content="A one-page portfolio website for a VFX compositor and previz artist, in black, graphite grey and neon green. It opens with an interactive green screen that the pointer keys away to reveal his finished composited shot, then a short why-VFX story with a portrait, a showreel slot, selected projects, before-and-after shot breakdown sliders, an edit-timeline view of experience and education, skills and contact. Resembles a compositing app's dark viewer interface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, smooth, confident — a compositor's dark viewer at night
+   IDEA: the page behaves like a compositing node graph: passes flow and merge into the final shot
+   PICTURE: an animated node tree (plate, CG, FX, grade -> merge -> output) beside a viewer frame
+   COLOUR and TYPE: near-black, graphite greys, one neon green #39ff88; Sora titles, Inter body
+   LAYOUT: full-width dark bands, soft glows, generous air, stacks on phones */
+:root{color-scheme:dark;--bg:#0a0b0b;--bg2:#121414;--panel:#191c1c;--line:#2a2e2e;--grey:#8b9393;--ink:#e9eeec;--neon:#39ff88;--neon-dim:rgba(57,255,136,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:600}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.lede{color:var(--grey);max-width:60ch}
+.sample{font-size:13px;color:var(--grey);opacity:.8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
 
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(10,11,11,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:14px max(5vw,16px)}
+.logo{font:600 17px Sora,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--grey);font-size:15px;padding:10px 0;display:inline-block;transition:color .3s}
+nav ul a:hover,nav ul a:focus-visible{color:var(--neon)}
+@media(max-width:600px){nav ul{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}nav ul li{flex:none}nav ul a{white-space:nowrap;padding:6px 0}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Ayaaz Junaidi</a>
+  <ul><li><a href="#about">About</a></li><li><a href="#reel">Reel</a></li><li><a href="#work">Work</a></li><li><a href="#breakdowns">Breakdowns</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<style>
+.hero{position:relative;background:radial-gradient(900px 500px at 80% 30%,rgba(57,255,136,.10),transparent 65%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:700;letter-spacing:-.02em}
+.hero h1 span{display:block;color:var(--grey);font-weight:300}
+.role{display:inline-flex;align-items:center;gap:10px;margin:22px 0 18px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--bg2)}
+.role b{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{min-height:46px;display:inline-flex;align-items:center;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:500;transition:transform .3s,box-shadow .3s,background .3s}
+.btn.main{background:var(--neon);color:#04140a;box-shadow:0 0 0 rgba(57,255,136,0)}
+.btn.main:hover{box-shadow:0 0 28px rgba(57,255,136,.45);transform:translateY(-2px)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--neon)}
+.btn:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+.gs{position:relative;aspect-ratio:6/5;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);--x:70%;--y:40%;--r:120px;cursor:crosshair;touch-action:pan-y}
+.gs .scene,.gs .actor{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gs .green{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#4fd862,#38b24b 70%,#2f9a40);-webkit-mask:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 92%,#000 100%);mask:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 92%,#000 100%)}
+.gs .mk{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%)}
+.gs .mk::before,.gs .mk::after{content:"";position:absolute;background:rgba(255,255,255,.75)}
+.gs .mk::before{left:8px;top:0;width:2px;height:18px}.gs .mk::after{top:8px;left:0;height:2px;width:18px}
+.gslab,.hint{position:absolute;font-size:12px;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.6);pointer-events:none}
+.gslab{left:14px;bottom:14px;color:#cfd6d4}
+.hint{right:14px;top:14px;color:var(--neon);border:1px solid rgba(57,255,136,.4);transition:opacity .6s}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Ayaaz <span>Junaidi</span></h1>
+    <div class="role"><b></b>VFX compositor · Previz artist</div>
+    <p class="lede" style="font-size:19px;color:#cfd6d4">The best work is the kind you never notice.</p>
+    <div class="cta"><a class="btn main" href="#reel">Watch the reel</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+  </div>
+  <div class="gs" id="gs" aria-label="Interactive green screen: move over it to reveal the finished shot behind">
+    <video class="scene" src="WhatsApp%20Video%202026-12-07%20at%2015.55.44.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="green" aria-hidden="true"><span class="mk" style="left:18%;top:22%"></span><span class="mk" style="left:50%;top:22%"></span><span class="mk" style="left:82%;top:22%"></span><span class="mk" style="left:18%;top:58%"></span><span class="mk" style="left:82%;top:58%"></span></div>
+    <span class="gslab">Green screen → final shot by Ayaaz</span>
+    <span class="hint" id="hint">Move here to reveal the shot</span>
+  </div>
+</div></header>
+
+<style>
+.about{position:relative;overflow:hidden;background:radial-gradient(600px 460px at 22% 50%,rgba(57,255,136,.10),transparent 70%),var(--bg)}
+.about .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(40px,7vw,110px)}
+.stage{position:relative;flex:0 1 420px;width:min(100%,420px);margin-inline:auto;padding:28px}
+.blob{position:relative;aspect-ratio:4/5;border-radius:58% 42% 46% 54%/44% 56% 44% 56%;overflow:hidden;animation:morph 14s ease-in-out infinite;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.blob img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;filter:saturate(.85) contrast(1.06)}
+.blob::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,rgba(10,11,11,.6)),radial-gradient(120% 80% at 100% 0,rgba(57,255,136,.18),transparent 55%);mix-blend-mode:normal}
+.ring{position:absolute;inset:8px;border:1.5px solid rgba(57,255,136,.55);border-radius:46% 54% 52% 48%/56% 44% 56% 44%;animation:morph2 18s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(57,255,136,.5));pointer-events:none}
+@keyframes morph{50%{border-radius:44% 56% 58% 42%/56% 44% 56% 44%}}
+@keyframes morph2{0%{transform:rotate(0)}50%{border-radius:58% 42% 44% 56%/44% 56% 44% 56%;transform:rotate(6deg)}100%{transform:rotate(0)}}
+.tag{position:absolute;padding:7px 14px;border-radius:999px;font-size:13px;background:rgba(18,20,20,.85);backdrop-filter:blur(6px);border:1px solid rgba(57,255,136,.35);color:#dfe5e3;white-space:nowrap;animation:float 6s ease-in-out infinite;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.tag b{color:var(--neon);font-weight:500}
+@keyframes float{50%{transform:translateY(-10px)}}
+.t1{left:-4%;top:12%}.t2{right:-6%;top:28%;animation-delay:-2s}.t3{left:-8%;bottom:26%;animation-delay:-4s}.t4{right:-2%;bottom:8%;animation-delay:-1s}.t5{left:30%;top:-2%;animation-delay:-3s}
+@media(max-width:600px){.stage{padding:30px 6px}.tag{font-size:11px;padding:5px 10px}.t1{left:0}.t2{right:0}.t3{left:0}.t4{right:0}.t5{left:28%;top:0}.story p{font-size:16px}}
+.story{flex:1 1 360px;position:relative}
+.story h2{margin-bottom:26px}
+.story p{font-size:18px;color:#c9d0ce;max-width:56ch;margin:0 0 18px}
+.story .big{font:300 clamp(22px,2.4vw,28px)/1.35 Sora,sans-serif;color:var(--ink)}
+.story .big em{font-style:normal;color:var(--neon)}
+.story .curve{position:absolute;left:-90px;top:-40px;width:180px;height:120px;opacity:.5;pointer-events:none}
+@media(max-width:820px){.story .curve{display:none}.tag{font-size:12px}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <div class="stage">
+    <div class="blob"><img src="WhatsApp%20Image%202026-12-07%20at%2015.29.56.jpeg" alt="Portrait of Ayaaz Junaidi" width="800" height="1000"></div>
+    <span class="ring"></span>
+    <span class="tag t1"><b>●</b> TikTok</span>
+    <span class="tag t2">YouTube</span>
+    <span class="tag t3">Gaming videos</span>
+    <span class="tag t4"><b>Nuke</b> ✦</span>
+    <span class="tag t5"><b>Previz</b> · Unreal</span>
+  </div>
+  <div class="story">
+    <svg class="curve" viewBox="0 0 180 120" fill="none"><path d="M2 110 C60 110 70 10 178 8" stroke="#39ff88" stroke-width="1.5" stroke-dasharray="4 7"/></svg>
+    <h2>Why VFX</h2>
+    <p class="big">It started with making videos — <em>TikToks, YouTube, gaming clips</em> — always recording, always editing.</p>
+    <p>That made me curious about how the shots I loved were actually built. My brother was the one who first showed me what VFX was. It had always been his dream, and seeing it through him turned it into mine.</p>
+    <p>Today I work in two specialties. As a <strong style="color:var(--ink)">compositor</strong>, Nuke is where I feel most at home: taking separate layers and making them one believable shot.</p>
+    <p>As a <strong style="color:var(--ink)">previz artist</strong>, I work at the other end of the pipeline. In Maya and Unreal Engine I block out a scene before it's filmed — camera moves, staging and timing — so the director and the team can see the shot before it exists.</p>
+    <div class="cta"><a class="btn main" href="ANM_770_AJunaidi_M3_Resume.pdf" target="_blank" rel="noopener">Download résumé</a><a class="btn ghost" href="https://www.linkedin.com/in/ayaaz-ahmed-junaidi-482505298/" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+</div></section>
+
+<style>
+.reel{background:var(--bg2);border-block:1px solid var(--line)}
+.reelhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.screen{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(600px 300px at 30% 40%,rgba(57,255,136,.12),transparent 70%),linear-gradient(135deg,#171a1a,#0b0c0c);display:grid;place-items:center}
+.play{width:84px;height:84px;border-radius:50%;border:1.5px solid var(--neon);display:grid;place-items:center;box-shadow:0 0 40px rgba(57,255,136,.3);transition:transform .4s}
+.screen:hover .play{transform:scale(1.08)}
+.play::after{content:"";border-left:22px solid var(--neon);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.screen .bar{position:absolute;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;color:var(--grey);font-size:13px}
+</style>
+<section class="band reel" id="reel"><div class="wrap">
+  <div class="reelhead"><h2>Showreel</h2><p class="lede" style="margin:0">A look at my compositing and real-time work.</p></div>
+  <div class="screen"><video src="WhatsApp%20Video%202026-12-07%20at%2015.55.44.mp4" controls playsinline preload="metadata"></video></div>
+  <p class="sample">Also on <a href="https://www.youtube.com/watch?v=H2I_EdemgSE" target="_blank" rel="noopener">YouTube ↗</a></p>
+  
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .45s,box-shadow .45s}
+.card:hover{transform:translateY(-6px);border-color:rgba(57,255,136,.55);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 30px rgba(57,255,136,.08)}
+.thumb{aspect-ratio:16/10;position:relative;overflow:hidden}
+.thumb span{position:absolute;left:14px;top:14px;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:var(--neon);border:1px solid rgba(57,255,136,.35)}
+.card .body{padding:20px 22px 24px}
+.card h3{font-size:21px;font-weight:600;margin-bottom:6px}
+.card p{color:var(--grey);margin:0;font-size:15px}
+.card .r{color:var(--neon);font-size:13px;margin-top:10px;opacity:.85}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lede">Productions I contributed to at StudioX, the Academy of Art University's in-house studio, and on an industry animated series.</p>
+  <div class="grid" id="cards"></div>
+  <p class="sample">Thumbnails are placeholders — replace each with a still from the shot.</p>
+</div></section>
+
+<style>
+.bd{background:var(--bg2);border-block:1px solid var(--line)}
+.bdgrid{display:grid;gap:clamp(36px,5vw,64px);margin-top:36px}
+.shot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.ba{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);--p:50%;touch-action:pan-y;user-select:none}
+.ba svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ba .after{clip-path:inset(0 0 0 var(--p))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--neon);box-shadow:0 0 14px var(--neon);pointer-events:none}
+.ba .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#0a0b0b;border:2px solid var(--neon);color:var(--neon);display:grid;place-items:center;font-size:13px;letter-spacing:2px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba input:focus-visible+.handle{outline:2px solid var(--ink);outline-offset:2px}
+.lab{position:absolute;bottom:12px;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.6);pointer-events:none}
+.lab.l{left:12px;color:#cfd6d4}.lab.r{right:12px;color:var(--neon)}
+.shot h3{font-size:24px;font-weight:600;margin-bottom:6px}
+.shot .task{color:var(--neon);font-size:14px;margin-bottom:12px}
+.passes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.passes span{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:#cfd6d4}
+@media(max-width:820px){.shot{grid-template-columns:1fr}}
+</style>
+<section class="band bd" id="breakdowns"><div class="wrap">
+  <h2>Shot breakdowns</h2>
+  <p class="lede">Drag across each frame to compare the original plate with the final composite.</p>
+  <div class="bdgrid" id="shots"></div>
+  <p class="sample">Sample shots — replace each pair of frames with the real plate and final comp, and the text with what was done.</p>
+</div></section>
+
+<style>
+.ed{background:var(--bg2);border-block:1px solid var(--line)}
+.edit{margin-top:36px;border:1px solid var(--line);border-radius:18px;background:#0e1010;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.ebar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--grey);background:#141717}
+.ebar b{color:var(--neon);font-weight:500}
+.tracks{position:relative;display:grid;grid-template-columns:clamp(74px,12vw,130px) minmax(0,1fr)}
+.tname{padding:0 12px;display:flex;align-items:center;font-size:13px;color:var(--grey);border-right:1px solid var(--line);border-bottom:1px solid #1c1f1f;height:64px;background:#121414}
+.tname.ruler,.lane.ruler{height:34px}
+.lane{position:relative;height:64px;border-bottom:1px solid #1c1f1f;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/7 - 1px),#1a1d1d calc(100%/7 - 1px) calc(100%/7))}
+.lane.ruler{background:#121414}
+.yr{position:absolute;top:8px;font-size:12px;color:var(--grey);transform:translateX(4px)}
+.yr::before{content:"";position:absolute;left:-4px;top:-8px;height:34px;border-left:1px solid #2f3434}
+.clip{position:absolute;top:9px;bottom:9px;border-radius:8px;border:1px solid #3a4141;background:linear-gradient(180deg,#232828,#1a1e1e);color:#dfe5e3;font:500 13px Inter,sans-serif;text-align:left;padding:0 10px;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:border-color .35s,box-shadow .35s,background .35s}
+.clip.edu{background:linear-gradient(180deg,#1e2424,#161a1a);color:#b9c2bf}
+.clip:hover{border-color:rgba(57,255,136,.6)}
+.clip[aria-pressed=true]{border-color:var(--neon);box-shadow:0 0 18px rgba(57,255,136,.3);background:linear-gradient(180deg,#1f3a2b,#152820);color:#fff}
+.clip:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:var(--neon);box-shadow:0 0 12px var(--neon);pointer-events:none;animation:play 2.6s cubic-bezier(.3,.6,.2,1) both}
+.playhead::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top:9px solid var(--neon)}
+@keyframes play{from{left:var(--from)}to{left:var(--to)}}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);border-top:1px solid var(--line)}
+.vmeta{padding:clamp(20px,3vw,32px);border-right:1px solid var(--line);background:#121414}
+.vmeta .io{display:flex;gap:18px;font-size:13px;color:var(--grey);margin-bottom:14px}
+.vmeta .io b{color:var(--neon);font-weight:500}
+.vmeta h3{font-size:clamp(22px,2.6vw,28px);font-weight:600}
+.vmeta .where{color:var(--grey);margin-top:6px}
+.vnotes{padding:clamp(20px,3vw,32px)}
+.vnotes h4{margin:0 0 10px;font:500 13px Inter,sans-serif;color:var(--grey)}
+.vnotes ul{margin:0;padding-left:18px;color:#c9d0ce}
+.vnotes li{margin:6px 0}
+.clip .sh{display:none}
+@media(max-width:600px){.clip .lg{display:none}.clip .sh{display:inline}.lane .clip{padding:0 4px;font-size:10px;text-overflow:clip;text-align:center}.yr{font-size:10px}.tname{font-size:11px;padding:0 8px}}
+@media(max-width:700px){.viewer{grid-template-columns:1fr}.vmeta{border-right:0;border-bottom:1px solid var(--line)}.clip{font-size:11px;padding:0 6px}}
+</style>
+<section class="band ed" id="experience"><div class="wrap">
+  <h2>Experience &amp; education</h2>
+  <p class="lede">My path laid out like an edit timeline. Select a clip to see the shot notes.</p>
+  <div class="edit">
+    <div class="ebar"><span>Timeline · <b>career_v01</b></span><span>2020 → 2026</span></div>
+    <div class="tracks" id="tracks"></div>
+    <div class="viewer" aria-live="polite">
+      <div class="vmeta"><div class="io"><span>IN <b id="vin"></b></span><span>OUT <b id="vout"></b></span><span id="vtrack"></span></div><h3 id="vtitle"></h3><div class="where" id="vwhere"></div></div>
+      <div class="vnotes"><h4>Shot notes</h4><ul id="vnotes"></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:36px}
+.sk{padding:24px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.sk h3{font-size:15px;font-weight:600;color:var(--neon);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 12px;border-radius:999px;background:#222626;font-size:14px;color:#d8dedc}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <h2>Toolkit</h2>
+  <div class="skills">
+    <div class="sk"><h3>3D &amp; animation</h3><div class="chips"><span>Autodesk Maya</span></div></div>
+    <div class="sk"><h3>Real-time</h3><div class="chips"><span>Unreal Engine</span></div></div>
+    <div class="sk"><h3>Previz</h3><div class="chips"><span>Unreal Engine</span><span>Maya</span><span>Camera layout</span><span>Shot blocking</span><span>Timing</span></div></div>
+    <div class="sk"><h3>VFX</h3><div class="chips"><span>Nuke</span><span>Compositing</span><span>VFX production workflows</span></div></div>
+    <div class="sk"><h3>Also</h3><div class="chips"><span>Color curation</span><span>Video editing</span><span>YouTube &amp; TikTok content</span><span>Production pipelines</span><span>Visual development</span></div></div>
+  </div>
+</div></section>
+
+<style>
+.contact{text-align:center;background:radial-gradient(700px 360px at 50% 100%,rgba(57,255,136,.14),transparent 70%),var(--bg);border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(34px,5vw,60px)}
+.mail{display:inline-block;margin-top:24px;font:600 clamp(18px,2.6vw,28px) Sora,sans-serif;color:var(--neon);text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid rgba(57,255,136,.4);padding-bottom:4px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+footer{padding:24px;text-align:center;color:var(--grey);font-size:13px;border-top:1px solid var(--line)}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's make the shot work.</h2>
+  <p class="lede" style="margin:16px auto 0">Open to compositing roles and VFX studio opportunities.</p>
+  <a class="mail" href="mailto:ayaazahmedjunaidi001@gmail.com">ayaazahmedjunaidi001@gmail.com</a>
+
+</div></section>
+<footer>© 2026 Ayaaz Junaidi · San Francisco</footer>
+
+<script>{
+const work=[
+ {t:"StudioX productions",k:"Academy of Art University",d:"Figaro Up, Figaro Down, Hold On and Here for the Weekend — in-house productions at the university's studio.",h:150},
+ {t:"Bhoot Bandus",k:"Green Gold Animation",d:"Animated series, worked on during the 2024 internship.",h:110,r:"color curation pipeline"}
+];
+document.getElementById('cards').innerHTML=work.map(w=>`<article class="card"><div class="thumb" style="background:radial-gradient(260px 160px at 70% 30%,hsla(${w.h},100%,60%,.22),transparent 70%),linear-gradient(135deg,#1c2020,#0d0f0f)"><span>${w.k}</span></div><div class="body"><h3>${w.t}</h3><p>${w.d}</p><p class="r">Role: ${w.r||'compositing — shots and tasks to add'}</p></div></article>`).join('');
+
+/* Before/after placeholder frames, drawn as SVG */
+const sky=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const figure=`<g fill="#151818"><circle cx="400" cy="236" r="22"/><path d="M372 262 Q400 252 428 262 L440 360 L360 360Z"/></g><rect x="0" y="360" width="800" height="90" fill="#2b2f2e"/>`;
+const scenes={
+ ext:{before:`<rect width="800" height="450" fill="#3cb54f"/><g stroke="#2e9440" stroke-width="2"><path d="M0 120H800M0 240H800M200 0V360M400 0V360M600 0V360"/></g><g fill="#fff" opacity=".8"><path d="M195 115h10M200 110v10M395 115h10M400 110v10M595 115h10M600 110v10"/></g>${figure}`,
+      after:`<defs>${sky('s1','#0d1a24','#1c2a2a')}</defs><rect width="800" height="450" fill="url(#s1)"/><circle cx="640" cy="90" r="34" fill="#dfffe9" opacity=".9"/><g fill="#0f1414">${[60,150,230,520,610,700].map((x,i)=>`<rect x="${x}" y="${120+(i%3)*40}" width="70" height="${240-(i%3)*40}"/>`).join('')}</g><g fill="#39ff88" opacity=".7">${[80,170,250,540,630,720].map((x,i)=>`<rect x="${x}" y="${150+(i%3)*40}" width="8" height="6"/><rect x="${x+24}" y="${190+(i%3)*30}" width="8" height="6"/>`).join('')}</g>${figure}`},
+ cg:{before:`<defs>${sky('s2','#8fa3ad','#c9d2d0')}</defs><rect width="800" height="450" fill="url(#s2)"/><rect x="0" y="330" width="800" height="120" fill="#7b7466"/><g fill="#ff3b6b"><circle cx="560" cy="300" r="6"/><circle cx="640" cy="300" r="6"/></g><text x="530" y="280" font-size="14" fill="#333" font-family="Inter">tracking markers</text>`,
+      after:`<defs>${sky('s3','#8fa3ad','#c9d2d0')}<radialGradient id="g3" cx=".35" cy=".3"><stop offset="0" stop-color="#5df0a0"/><stop offset="1" stop-color="#145a36"/></radialGradient></defs><rect width="800" height="450" fill="url(#s3)"/><rect x="0" y="330" width="800" height="120" fill="#7b7466"/><ellipse cx="600" cy="334" rx="90" ry="14" fill="#000" opacity=".35"/><circle cx="600" cy="250" r="80" fill="url(#g3)"/><circle cx="570" cy="220" r="16" fill="#eafff2" opacity=".6"/>`},
+ sky:{before:`<defs>${sky('s4','#e6ebee','#f4f6f6')}</defs><rect width="800" height="450" fill="url(#s4)"/><path d="M0 300 L160 210 L300 270 L460 180 L620 260 L800 200 V450 H0Z" fill="#59605c"/><path d="M0 360 Q200 330 400 360 T800 350 V450H0Z" fill="#3e4441"/>`,
+      after:`<defs>${sky('s5','#05110c','#1d4a33')}</defs><rect width="800" height="450" fill="url(#s5)"/><g fill="#dfffe9">${Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%800}" cy="${(i*83)%200}" r="${i%4?1:1.8}" opacity="${.4+(i%5)/10}"/>`).join('')}</g><path d="M0 220 Q300 120 800 170" stroke="#39ff88" stroke-width="22" fill="none" opacity=".25"/><path d="M0 300 L160 210 L300 270 L460 180 L620 260 L800 200 V450 H0Z" fill="#141c18"/><path d="M0 360 Q200 330 400 360 T800 350 V450H0Z" fill="#0c110f"/>`}
+};
+const shots=[
+ {t:"Hold On",task:"Set extension · green-screen key",d:"Keyed the actor off a green screen and built a night city behind him, matching light and edge detail.",s:"ext",p:["Key","Roto","Matte painting","Light wrap","Grade"]},
+ {t:"Figaro Up",task:"CG integration",d:"Tracked the plate from on-set markers, removed them, and sat a CG element into the scene with a contact shadow.",s:"cg",p:["3D track","Marker cleanup","CG passes","Shadow","Grain match"]}
+];
+const vb='viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"';
+document.getElementById('shots').innerHTML=shots.map((s,i)=>`<div class="shot"><div class="ba"><svg ${vb} aria-hidden="true">${scenes[s.s].before}</svg><svg class="after" ${vb} aria-hidden="true">${scenes[s.s].after}</svg><span class="lab l">Plate</span><span class="lab r">Final comp</span><input type="range" min="0" max="100" value="50" aria-label="Compare plate and final composite for ${s.t}" id="ba${i}"><span class="handle"></span></div><div><h3>${s.t}</h3><div class="task">${s.task}</div><p class="lede" style="margin:0">${s.d}</p><div class="passes">${s.p.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`).join('');
+/* Green screen hero */
+{const gs=document.getElementById('gs'),hint=document.getElementById('hint');
+ let user=false,t=0,raf;
+ if(matchMedia('(pointer: coarse)').matches)hint.textContent='Touch to reveal the shot';
+ const set=(x,y)=>{gs.style.setProperty('--x',x+'%');gs.style.setProperty('--y',y+'%')};
+ const r=()=>gs.style.setProperty('--r',Math.max(90,gs.clientWidth*.3)+'px');r();new ResizeObserver(r).observe(gs);
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const drift=()=>{if(user)return;t+=.006;set(50+30*Math.cos(t),42+18*Math.sin(t*1.3));raf=requestAnimationFrame(drift)};
+ still?set(60,40):drift();
+ const move=e=>{const b=gs.getBoundingClientRect();user=true;cancelAnimationFrame(raf);hint.style.opacity=0;set((e.clientX-b.left)/b.width*100,(e.clientY-b.top)/b.height*100)};
+ gs.addEventListener('pointermove',move);gs.addEventListener('pointerdown',move);
+}
+
+/* Experience timeline */
+const Y0=2020,SPAN=7,pos=y=>((y-Y0)/SPAN*100)+'%';
+const clips=[
+ {id:'studiox',s:'StudioX',tr:'exp',a:2025,b:2027,label:'StudioX',in:'2025',out:'2026',title:'StudioX — Academy of Art University',where:'Animation & VFX production',notes:['Contributed to in-house productions Figaro Up, Figaro Down, Hold On and Here for the Weekend.','Worked in a studio-style production environment with animation and VFX workflows.','Built personal projects in Maya and Unreal Engine to grow technical and artistic range.']},
+ {id:'gg',s:'GGA',tr:'exp',a:2024,b:2025,label:'Green Gold',in:'2024',out:'2024',title:'Green Gold Animation',where:'Animation & VFX intern · Bhoot Bandus',notes:['Worked mainly on the color curation pipeline, supporting visual consistency across the series.','Collaborated inside an established studio pipeline on an industry production.']},
+ {id:'mfa',s:'MFA',tr:'edu',a:2025,b:2027,label:'MFA · Academy of Art',in:'2025',out:'2026',title:'MFA, Animation & VFX',where:'Academy of Art University, San Francisco',notes:['Specialized in animation and visual effects with hands-on production through StudioX.','Developed independent portfolio projects in Maya and Unreal Engine.']},
+ {id:'ba',s:'BA',tr:'edu',a:2020,b:2024,label:'Bachelor · IACG Multimedia College',in:'2020',out:'2024',title:"Bachelor's, Animation & VFX",where:'IACG Multimedia College',notes:['Industry-focused Animation & VFX program across animation and production workflows.','Final semester: internship with Green Gold Animation on Bhoot Bandus.']}
+];
+const lane=tr=>clips.filter(c=>c.tr===tr).map(c=>`<button class="clip${tr==='edu'?' edu':''}" data-id="${c.id}" aria-pressed="false" style="left:calc(${pos(c.a)} + 3px);width:calc(${((c.b-c.a)/SPAN*100)}% - 6px)" title="${c.title}"><span class="lg">${c.label}</span><span class="sh">${c.s}</span></button>`).join('');
+const years=Array.from({length:SPAN},(_,i)=>`<span class="yr" style="left:${pos(Y0+i)}">${Y0+i}</span>`).join('');
+const now=new Date(),nowPos=pos(Math.min(2027,now.getFullYear()+now.getMonth()/12));
+const T=document.getElementById('tracks');
+T.innerHTML=`<div class="tname ruler">TC</div><div class="lane ruler">${years}</div><div class="tname">V2 · Work</div><div class="lane">${lane('exp')}</div><div class="tname">V1 · Study</div><div class="lane">${lane('edu')}<span></span></div>`;
+const ph=document.createElement('span');ph.className='playhead';
+const head=T.children[0].offsetWidth||100;
+ph.style.setProperty('--from',head+'px');ph.style.setProperty('--to',`calc(${head}px + (100% - ${head}px) * ${parseFloat(nowPos)/100})`);
+T.appendChild(ph);
+const show=id=>{const c=clips.find(x=>x.id===id);
+ document.querySelectorAll('.clip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ document.getElementById('vin').textContent=c.in;document.getElementById('vout').textContent=c.out;
+ document.getElementById('vtrack').textContent=c.tr==='exp'?'Work':'Study';
+ document.getElementById('vtitle').textContent=c.title;document.getElementById('vwhere').textContent=c.where;
+ document.getElementById('vnotes').innerHTML=c.notes.map(n=>`<li>${n}</li>`).join('');};
+T.addEventListener('click',e=>{const b=e.target.closest('.clip');if(b)show(b.dataset.id)});
+show('studiox');
+new ResizeObserver(()=>{const h=T.children[0].offsetWidth;ph.style.setProperty('--from',h+'px');ph.style.setProperty('--to',`calc(${h}px + (100% - ${h}px) * ${parseFloat(nowPos)/100})`)}).observe(T);
+document.querySelectorAll('.ba input').forEach(inp=>{const set=()=>inp.parentElement.style.setProperty('--p',inp.value+'%');inp.addEventListener('input',set);set();});
+}</script>
+</body>
+</html>
